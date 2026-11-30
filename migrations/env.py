@@ -15,6 +15,7 @@ from sqlalchemy import engine_from_config, pool
 from mvstudy.config import load_config
 from mvstudy.db import Base
 from mvstudy.domains.platform import models as platform_models  # noqa: F401  注册表结构
+from mvstudy.domains.cases import models as cases_models  # noqa: F401  注册表结构
 
 config = context.config
 

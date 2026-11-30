@@ -13,6 +13,7 @@ from flask_cors import CORS
 
 from .config import MULTIPART_OVERHEAD_BYTES, load_config
 from .db import build_engine, build_session_factory
+from .domains.cases.routes import cases_api
 from .domains.platform import load_current_actor
 from .domains.platform.routes import platform_api
 from .domains.platform.security import read_token
@@ -68,6 +69,7 @@ def create_app(config: dict | None = None) -> Flask:
             session.close()
 
     app.register_blueprint(platform_api)
+    app.register_blueprint(cases_api)
     return app
 
 

@@ -7,6 +7,7 @@ const router = useRouter();
 const actor = computed(() => currentActor.value);
 const canManageUsers = computed(() => actor.value?.permissions.includes("admin.users") ?? false);
 const canManageRoles = computed(() => actor.value?.permissions.includes("admin.roles") ?? false);
+const canReadCases = computed(() => actor.value?.permissions.includes("case.read") ?? false);
 
 function handleSignOut(): void {
   signOut();
@@ -32,6 +33,13 @@ function handleSignOut(): void {
         </li>
       </ul>
       <p v-else class="empty">暂无班级</p>
+    </section>
+
+    <section v-if="canReadCases" class="card">
+      <h2>课程</h2>
+      <div class="links">
+        <RouterLink to="/cases">课程案例</RouterLink>
+      </div>
     </section>
 
     <section class="card">
